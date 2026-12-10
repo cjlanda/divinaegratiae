@@ -543,7 +543,7 @@
     <header>
       <div class="logo-container">
         <h1>Command Center <span id="cloud-status" style="font-size: 12px; vertical-align: middle; padding: 3px 8px; border-radius: 12px; background: rgba(46, 125, 50, 0.1); color: #2e7d32; font-weight: 600;">🟢 Cloud Connected</span></h1>
-        <p>Manage Upcoming Campaigns and Open Missions on your parish landing page.</p>
+        <p>Manage Upcoming Events and Open Missions on your parish landing page.</p>
       </div>
       <div class="actions-top">
         <button onclick="resetToDefaults()" class="btn-action">Reset Defaults</button>
@@ -553,7 +553,7 @@
     </header>
 
     <div class="tabs">
-      <button class="tab-btn active" onclick="switchTab(event, 'campaigns-tab')">Upcoming Campaigns</button>
+      <button class="tab-btn active" onclick="switchTab(event, 'campaigns-tab')">Upcoming Events</button>
       <button class="tab-btn" onclick="switchTab(event, 'missions-tab')">Open Missions</button>
       <button class="tab-btn" onclick="switchTab(event, 'outreach-tab')">Apostolic Action</button>
       <button class="tab-btn" onclick="switchTab(event, 'resources-tab')">Resources & Directives</button>
@@ -563,7 +563,7 @@
     <!-- Campaigns Editor Tab -->
     <div id="campaigns-tab" class="tab-content active">
       <div class="campaigns-control-bar">
-        <h3 style="font-family: var(--font-headers); color: var(--text-primary);">Campaign Years</h3>
+        <h3 style="font-family: var(--font-headers); color: var(--text-primary);">Event Years</h3>
         <button onclick="addNewYear()" class="btn-action btn-save">+ Add New Year</button>
       </div>
       <div id="years-container">
@@ -1016,7 +1016,7 @@
       const sortedYears = Object.keys(currentCampaigns).sort((a, b) => parseInt(a) - parseInt(b));
       
       if (sortedYears.length === 0) {
-        container.innerHTML = '<p style="color: var(--text-secondary); text-align: center; padding: 20px;">No campaigns configured. Click "+ Add New Year" to start.</p>';
+        container.innerHTML = '<p style="color: var(--text-secondary); text-align: center; padding: 20px;">No events configured. Click "+ Add New Year" to start.</p>';
         return;
       }
       
@@ -1136,7 +1136,7 @@
 
     // Delete a year
     function deleteYear(year) {
-      if (confirm(`Are you sure you want to delete all campaigns for the year ${year}?`)) {
+      if (confirm(`Are you sure you want to delete all events for the year ${year}?`)) {
         delete currentCampaigns[year];
         delete collapsedYears[year];
         renderCampaignsEditor();
@@ -1334,7 +1334,7 @@
 
     // Reset Defaults
     function resetToDefaults() {
-      if (confirm("Are you sure you want to reset all campaigns, open missions, outreach cards, resource links, and the landing section to default values?")) {
+      if (confirm("Are you sure you want to reset all events, open missions, outreach cards, resource links, and the landing section to default values?")) {
         currentCampaigns = { "2026": JSON.parse(JSON.stringify(defaultCampaigns)) };
         currentMissions = JSON.parse(JSON.stringify(defaultMissions));
         currentOutreach = JSON.parse(JSON.stringify(defaultOutreach));
